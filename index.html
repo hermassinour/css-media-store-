@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bébé Store</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <div class="left">
+      <span class="pill"><span class="dot"></span> 50K parents heureux</span>
+      <span class="pill"><span class="dot"></span> Qualité certifiée</span>
+    </div>
+    <div class="right">
+      <span>Livraison offerte dès 80€</span>
+      <span>EUR</span>
+      <span>Français</span>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="logo">BabyNest</div>
+
+    <nav>
+      <ul>
+        <li><a href="#">Accueil</a></li>
+        <li><a href="#">Vêtements</a></li>
+        <li><a href="#">Accessoires</a></li>
+        <li><a href="#">Chambre</a></li>
+        <li><a href="#">Blog</a></li>
+      </ul>
+    </nav>
+
+    <div class="icons">
+      <button class="icon-btn">👤</button>
+      <button class="icon-btn">🔍</button>
+      <button class="icon-btn">🛒</button>
+    </div>
+  </header>
+
+  <section class="hero">
+  <div class="hero-content">
+    <h1>Fly, Live In And<br>Love Forever!</h1>
+    <p>
+      Des créations pensées pour sublimer votre quotidien,
+      entre modernité, confort et élégance naturelle.
+    </p>
+    <a href="#" class="btn">Explorer la collection</a>
+  </div>
+
+  <div class="arrow left" onclick="prevSlide()">‹</div>
+  <div class="arrow right" onclick="nextSlide()">›</div>
+</section>
+
+<script>
+  const images = [
+    "hero1.jpg",
+    "hero2.jpg",
+    "hero3.jpg"
+  ];
+
+  let index = 0;
+  const hero = document.querySelector(".hero");
+
+  function updateBackground() {
+    hero.style.backgroundImage =
+      `linear-gradient(rgba(0,0,0,.35), rgba(0,0,0,.35)), url('${images[index]}')`;
+  }
+
+  function nextSlide() {
+    index = (index + 1) % images.length;
+    updateBackground();
+  }
+
+  function prevSlide() {
+    index = (index - 1 + images.length) % images.length;
+    updateBackground();
+  }
+
+  updateBackground();
+</script>
+
+
+  <!-- ADVANTAGES -->
+  <section class="advantages">
+    <div class="adv-item">🍼 Produits adaptés aux bébés</div>
+    <div class="adv-item">🌿 Matières douces & naturelles</div>
+    <div class="adv-item">🔄 Retours faciles</div>
+    <div class="adv-item">🚚 Livraison rapide</div>
+  </section>
+
+  <!-- PRODUCTS -->
+  <section class="products">
+    <div class="section-header">
+      <h2>Nos Best-Sellers</h2>
+      <a href="#">Tout voir</a>
+    </div>
+
+    <div class="product-grid">
+      <div class="product-card">
+        <img src="p1.jpg" alt="">
+        <h3>Body Coton Bio</h3>
+        <span>12.00€</span>
+      </div>
+      <div class="product-card">
+        <img src="p2.jpg" alt="">
+        <h3>Pyjama Tout Doux</h3>
+        <span>18.00€</span>
+      </div>
+      <div class="product-card">
+        <img src="p3.jpg" alt="">
+        <h3>Couverture Bébé</h3>
+        <span>25.00€</span>
+      </div>
+      <div class="product-card">
+        <img src="p4.jpg" alt="">
+        <h3>Bonnet Naissance</h3>
+        <span>9.00€</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIAL -->
+  <section class="testimonial">
+    <p class="quote">
+      “Les vêtements sont incroyablement doux et confortables.
+      Mon bébé s’y sent tellement bien, et moi je suis rassurée par la qualité.”
+    </p>
+    <span class="author">— Sarah, maman de Léo</span>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div>
+        <h3>BabyNest</h3>
+        <p>
+          Une boutique dédiée aux tout-petits, avec des produits sûrs,
+          doux et pensés pour accompagner les premiers moments de vie.
+        </p>
+      </div>
+
+      <div>
+        <h4>Boutique</h4>
+        <ul>
+          <li>Vêtements</li>
+          <li>Accessoires</li>
+          <li>Chambre</li>
+          <li>Cadeaux</li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Informations</h4>
+        <ul>
+          <li>À propos</li>
+          <li>Livraison</li>
+          <li>FAQ</li>
+          <li>Contact</li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Newsletter</h4>
+        <form class="newsletter">
+          <input type="email" placeholder="Votre email">
+          <button>→</button>
+        </form>
+      </div>
+    </div>
+
+    <p class="copyright">© 2026 BabyNest. Tous droits réservés.</p>
+  </footer>
+
+</body>
+</html>
